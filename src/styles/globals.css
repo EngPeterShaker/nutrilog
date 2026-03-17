@@ -1,0 +1,75 @@
+@import "tailwindcss";
+
+@theme {
+  /* Colors */
+  --color-cream: #F9F7F3;
+  --color-cream-dark: #EDE9E1;
+  --color-bark: #2C2418;
+  --color-bark-muted: #8A7E6B;
+  --color-forest: #3D5A3E;
+  --color-forest-light: #E8F0E8;
+  --color-amber: #D4943A;
+  --color-amber-light: #FFF3E0;
+  --color-danger: #B83A3A;
+  --color-danger-light: #FFEBEE;
+
+  /* Macro colors */
+  --color-cal: #D4943A;
+  --color-protein: #5B8C5A;
+  --color-fat: #C47A3A;
+  --color-sfa: #B85C4A;
+  --color-mufa: #8B9E3A;
+  --color-pufa: #4A8B8C;
+  --color-trans: #8B4A4A;
+  --color-omega3: #3A7B9E;
+  --color-omega6: #6A7B3E;
+  --color-carbs: #9E7B3A;
+  --color-fiber: #6B8E6B;
+  --color-sugar: #C4723A;
+  --color-sodium: #7B7B8E;
+
+  /* Typography */
+  --font-sans: "DM Sans", system-ui, sans-serif;
+  --font-serif: "Instrument Serif", Georgia, serif;
+
+  /* Animations */
+  --animate-slide-up: slide-up 0.3s ease-out both;
+  --animate-pulse-dot: pulse-dot 1.2s ease-in-out infinite;
+}
+
+@keyframes slide-up {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes pulse-dot {
+  0%, 100% { opacity: 0.4; }
+  50% { opacity: 1; }
+}
+
+/* Base */
+body {
+  font-family: var(--font-sans);
+  background: var(--color-cream);
+  color: var(--color-bark);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Form resets */
+input[type="number"]::-webkit-inner-spin-button {
+  opacity: 1;
+}
+
+textarea:focus,
+input:focus,
+button:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 3px var(--color-forest-light);
+}
+
+/* Utility delays for stagger animations */
+.stagger-1 { animation-delay: 0.05s; }
+.stagger-2 { animation-delay: 0.10s; }
+.stagger-3 { animation-delay: 0.15s; }
+.stagger-4 { animation-delay: 0.20s; }
