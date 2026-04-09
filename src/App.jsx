@@ -16,6 +16,8 @@ import Dashboard from "./components/Dashboard";
 import TrendsChart from "./components/TrendsChart";
 import Settings from "./components/Settings";
 import { PrivacyPage, TermsPage } from "./components/LegalPages";
+import HowItWorksPage from "./components/HowItWorksPage";
+import AboutPage from "./components/AboutPage";
 
 function AppInner() {
   const { user, loading: authLoading, signInWithGoogle, signInWithEmail, signOut } = useAuth();
@@ -249,6 +251,8 @@ export default function App() {
   return (
     <ToastProvider>
       <Routes>
+        <Route path="/how-it-works" element={<HowItWorksPage />} />
+        <Route path="/about" element={<AboutPage />} />
         <Route path="/privacy" element={<PrivacyPage />} />
         <Route path="/terms" element={<TermsPage />} />
         <Route path="*" element={<AppInner />} />

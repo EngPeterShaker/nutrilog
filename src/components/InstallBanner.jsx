@@ -75,7 +75,7 @@ export function InstallBanner() {
             boxShadow: "0 -2px 20px rgba(0,0,0,0.08)",
           }}
         >
-          <div className="text-2xl shrink-0">🥗</div>
+          <img src="/icons/icon-192.png" alt="NutriLog" className="shrink-0" style={{ width: "40px", height: "40px", borderRadius: "10px" }} />
           <div className="flex-1 min-w-0">
             <p className="text-sm font-semibold" style={{ color: "var(--color-bark)" }}>
               Add NutriLog to Home Screen

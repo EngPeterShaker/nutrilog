@@ -1,4 +1,6 @@
 import { useState, useEffect, useRef } from "react";
+import LandingNav from "./LandingNav";
+import LandingFooter from "./LandingFooter";
 
 // ─── Animated counter for stats ───
 function AnimatedNumber({ target, suffix = "" }) {
@@ -83,6 +85,13 @@ export default function AuthGate({ onGoogle, onEmail }) {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState(null);
 
+  // Auto-open login modal if ?login=true in URL
+  useEffect(() => {
+    if (new URLSearchParams(window.location.search).get("login") === "true") {
+      setShowLogin(true);
+    }
+  }, []);
+
   const handleEmail = async (e) => {
     e.preventDefault();
     if (!email.trim()) return;
@@ -102,21 +111,7 @@ export default function AuthGate({ onGoogle, onEmail }) {
     <div className="min-h-screen" style={{ background: "var(--color-cream)", color: "var(--color-bark)" }}>
 
       {/* ═══ NAV ═══ */}
-      <nav className="flex items-center justify-between px-6 py-4 max-w-4xl mx-auto">
-        <div className="flex items-center gap-2">
-          <span className="text-xl">🥗</span>
-          <span className="text-lg" style={{ fontFamily: "var(--font-serif)", color: "var(--color-forest)" }}>
-            NutriLog
-          </span>
-        </div>
-        <button
-          onClick={() => setShowLogin(true)}
-          className="text-xs font-semibold py-2 px-4 rounded-full text-white transition-all hover:opacity-90"
-          style={{ background: "var(--color-forest)", border: "none", cursor: "pointer" }}
-        >
-          Get Started
-        </button>
-      </nav>
+      <LandingNav onGetStarted={() => setShowLogin(true)} />
 
       {/* ═══ HERO ═══ */}
       <section className="max-w-4xl mx-auto px-6 pt-12 pb-16 text-center"
@@ -281,15 +276,7 @@ export default function AuthGate({ onGoogle, onEmail }) {
       </section>
 
       {/* ═══ FOOTER ═══ */}
-      <footer className="max-w-4xl mx-auto px-6 py-8 text-center"
-        style={{ borderTop: "1px solid var(--color-cream-dark)" }}>
-        <p className="text-xs" style={{ color: "var(--color-bark-muted)" }}>
-          NutriLog · AI-estimated values only, not medical advice · 
-          <a href="/privacy" className="underline ml-1" style={{ color: "var(--color-bark-muted)" }}>Privacy</a>
-          {" · "}
-          <a href="/terms" className="underline" style={{ color: "var(--color-bark-muted)" }}>Terms</a>
-        </p>
-      </footer>
+      <LandingFooter />
 
       {/* ═══ LOGIN MODAL ═══ */}
       {showLogin && (

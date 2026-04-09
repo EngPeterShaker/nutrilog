@@ -1,4 +1,4 @@
-const CACHE_NAME = "nutrilog-v1";
+const CACHE_NAME = "nutrilog-v2";
 
 // App shell files to cache on install
 const APP_SHELL = [

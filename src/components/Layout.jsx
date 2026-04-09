@@ -14,15 +14,20 @@ export default function Layout({ selectedDate, onDateChange, activeView, onViewC
       {/* Header */}
       <div className="flex items-center justify-between px-5 pt-5">
         <div>
-          <h1
-            className="text-2xl tracking-tight"
-            style={{ fontFamily: "var(--font-serif)", color: "var(--color-forest)", fontWeight: 400, letterSpacing: "-0.02em" }}
-          >
-            NutriLog
-          </h1>
-          <p className="text-xs mt-0.5" style={{ color: "var(--color-bark-muted)" }}>
-            AI-powered nutrition tracking
-          </p>
+          <div className="flex items-center gap-2">
+            <img src="/icons/icon-192.png" alt="NutriLog" style={{ width: "32px", height: "32px", borderRadius: "8px" }} />
+            <div>
+              <h1
+                className="text-xl tracking-tight"
+                style={{ fontFamily: "var(--font-serif)", color: "var(--color-forest)", fontWeight: 400, letterSpacing: "-0.02em", lineHeight: 1 }}
+              >
+                NutriLog
+              </h1>
+              <p className="text-xs" style={{ color: "var(--color-bark-muted)" }}>
+                AI nutrition tracking
+              </p>
+            </div>
+          </div>
         </div>
         <div className="flex items-center gap-3">
           <input
